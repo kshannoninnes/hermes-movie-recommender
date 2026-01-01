@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query, HTTPException
 from pydantic import BaseModel
 
-import backend.database.handler as db
+import db
 
 router = APIRouter(prefix="/api/movies", tags=["Movies"])
 

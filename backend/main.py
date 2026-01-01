@@ -3,10 +3,11 @@ import sys
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-from routers import recommend, movies
+from routers import recommendation, movies_typeahead
 
-import backend.database.handler as db
+import db
 
 logging.basicConfig(
     level=logging.INFO,
@@ -18,14 +19,22 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    await db.connect_db()
+    await db.connect()
     yield
-    await db.close_db()
+    await db.close()
 
 app = FastAPI(title="Hermes Movie API", lifespan=lifespan)
 
-app.include_router(recommend.router)
-app.include_router(movies.router)
+app.include_router(recommendation.router)
+app.include_router(movies_typeahead.router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 async def root():
