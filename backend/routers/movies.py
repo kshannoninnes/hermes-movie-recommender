@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Query, HTTPException
 from pydantic import BaseModel
-import database.handler
+
+import backend.database.handler as db
 
 router = APIRouter(prefix="/api/movies", tags=["Movies"])
 
@@ -20,10 +21,10 @@ async def typeahead(
     limit: int = Query(10, ge=1, le=20),
     threshold: float = Query(0.20, ge=0.05, le=0.80),
 ):
-    if database.handler.pool is None:
+    if db.pool is None:
         raise HTTPException(status_code=500, detail="Database not connected")
 
-    async with database.handler.pool.acquire() as conn:
+    async with db.pool.acquire() as conn:
         rows = await conn.fetch(TYPEAHEAD_SQL, q, limit, threshold)
 
     return [dict(r) for r in rows]

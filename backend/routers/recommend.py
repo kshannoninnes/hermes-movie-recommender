@@ -1,6 +1,7 @@
-from fastapi import APIRouter, Query, HTTPException
-import database.handler
+from fastapi import APIRouter, Query
 from pydantic import BaseModel
+
+import backend.database.handler as db
 
 class Recommendation(BaseModel):
     movie_id: int
@@ -20,7 +21,7 @@ ORDER BY final_score DESC;
 
 @router.get("", response_model=list[Recommendation])
 async def recommend(movie_id: int = Query(..., ge=1)):
-    async with database.handler.pool.acquire() as conn:
+    async with db.pool.acquire() as conn:
         rows = await conn.fetch(RECOMMEND_SQL, movie_id)
 
     return [dict(r) for r in rows]

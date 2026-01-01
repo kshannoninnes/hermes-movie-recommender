@@ -4,8 +4,9 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-import database.handler
 from routers import recommend, movies
+
+import backend.database.handler as db
 
 logging.basicConfig(
     level=logging.INFO,
@@ -17,9 +18,9 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    await database.handler.connect_db()
+    await db.connect_db()
     yield
-    await database.handler.close_db()
+    await db.close_db()
 
 app = FastAPI(title="Hermes Movie API", lifespan=lifespan)
 

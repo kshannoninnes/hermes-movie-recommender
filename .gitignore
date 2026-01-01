@@ -12,7 +12,7 @@ ENV/
 env/
 
 # Environment variables
-.env
+backend/.env
 .env.local
 
 # IDE
