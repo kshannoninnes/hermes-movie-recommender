@@ -1,0 +1,36 @@
+.Recommendations {
+  width: min(900px, 92vw);
+  margin-top: 28px;
+}
+
+.Recommendations__title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+.Recommendations__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.Recommendations__card {
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.Recommendations__cardTitle {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.Recommendations__cardMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  opacity: 0.7;
+}
