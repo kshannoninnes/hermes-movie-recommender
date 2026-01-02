@@ -24,6 +24,7 @@ export default function App() {
   return (
     <div className="AppPage">
       <div className="AppCenter">
+        <img src="/favicon.png" alt="Hermes logo" className="AppLogo"/>
         <h1 className="AppTitle">Hermes Movie Recommender</h1>
         <MovieSearch onSelectMovie={onSelectMovie} />
         {isLoading ? <div className="AppLoading">Loading…</div> : null}
