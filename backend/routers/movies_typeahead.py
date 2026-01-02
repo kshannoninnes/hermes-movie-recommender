@@ -12,7 +12,7 @@ class MovieHit(BaseModel):
 
 TYPEAHEAD_SQL = """
 SELECT movie_id, title, similarity
-FROM public.search_movies_typeahead($1, $2, $3);
+FROM hermes.search_movies_typeahead($1, $2, $3);
 """
 
 @router.get("/typeahead", response_model=list[MovieHit])
