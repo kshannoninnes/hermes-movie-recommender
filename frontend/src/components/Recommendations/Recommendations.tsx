@@ -24,12 +24,14 @@ export function Recommendations({ recommendations, searchTitle }: Recommendation
                 {recommendations.map((rec) => {
                     return (
                         <div key={rec.movie_id} className="Recommendations__item">
-                            <img
-                                className="Recommendations__poster"
-                                src={posterUrl(rec.poster_path)}
-                                alt={rec.title}
-                                loading="lazy"
-                            />
+                            <a href={`https://www.themoviedb.org/movie/${rec.movie_id}`} target="_blank" rel="noopener noreferrer">
+                                <img
+                                    className="Recommendations__poster"
+                                    src={posterUrl(rec.poster_path)}
+                                    alt={rec.title}
+                                    loading="lazy"
+                                />
+                            </a>
 
                             <div className="Recommendations__title">
                                 {rec.title}
