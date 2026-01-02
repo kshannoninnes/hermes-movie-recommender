@@ -10,12 +10,11 @@ type MovieSearchProps = {
 
 export function MovieSearch({ onSelectMovie }: MovieSearchProps) {
   const [queryText, setQueryText] = useState("");
-  const debouncedQueryText = useDebounce(queryText, 180);
+  const debouncedQueryText = useDebounce(queryText, 80);
 
   const [suggestions, setSuggestions] = useState<MovieHit[]>([]);
   const [isFocused, setIsFocused] = useState(false);
   const [highlightedIndex, setHighlightedIndex] = useState(-1);
-  const [isLoading, setIsLoading] = useState(false);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -36,16 +35,12 @@ export function MovieSearch({ onSelectMovie }: MovieSearchProps) {
         return;
       }
 
-      setIsLoading(true);
-      try {
-        const results = await typeaheadMovies(debouncedQueryText.trim(), 5);
-        if (isCancelled) return;
+      const results = await typeaheadMovies(debouncedQueryText.trim(), 5);
+      if (isCancelled) return;
+      if (debouncedQueryText.trim().length < 2) return;
 
-        setSuggestions(results);
-        setHighlightedIndex(results.length > 0 ? 0 : -1);
-      } finally {
-        if (!isCancelled) setIsLoading(false);
-      }
+      setSuggestions(results);
+      setHighlightedIndex(results.length > 0 ? 0 : -1);
     }
 
     loadSuggestions();
@@ -59,8 +54,10 @@ export function MovieSearch({ onSelectMovie }: MovieSearchProps) {
     if (!selectedMovie) return;
 
     onSelectMovie(selectedMovie);
-    setQueryText(selectedMovie.title);
-    setIsFocused(false); // closes dropdown without blurring
+    setSuggestions([]);
+    setHighlightedIndex(-1);
+    setQueryText("");
+    setIsFocused(false);
   }
 
   function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
@@ -103,14 +100,6 @@ export function MovieSearch({ onSelectMovie }: MovieSearchProps) {
         autoComplete="off"
         spellCheck={false}
       />
-
-      <div className="MovieSearch__hint">
-        {queryText.trim().length < 2
-          ? "Type at least 2 characters"
-          : isLoading
-          ? "Searching…"
-          : ""}
-      </div>
 
       <div className={`MovieSearch__dropdown ${isDropdownOpen ? "is-open" : ""}`}>
         {suggestions.map((movie, index) => (

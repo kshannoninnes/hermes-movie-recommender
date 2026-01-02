@@ -6,12 +6,14 @@ import { fetchRecommendations, type Recommendation } from "./api/recommendations
 import type { MovieHit } from "./api/movies";
 
 export default function App() {
+  const [selectedTitle, setSelectedTitle] = useState<string>("");
   const [recommendations, setRecommendations] = useState<Recommendation[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   async function onSelectMovie(movie: MovieHit) {
     setIsLoading(true);
     try {
+      setSelectedTitle(movie.title);
       const results = await fetchRecommendations(movie.movie_id);
       setRecommendations(results);
     } finally {
@@ -25,7 +27,7 @@ export default function App() {
         <h1 className="AppTitle">Hermes Movie Recommender</h1>
         <MovieSearch onSelectMovie={onSelectMovie} />
         {isLoading ? <div className="AppLoading">Loading…</div> : null}
-        <Recommendations recommendations={recommendations} />
+        <Recommendations recommendations={recommendations} searchTitle={selectedTitle}/>
       </div>
     </div>
   );
