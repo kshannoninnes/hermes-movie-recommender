@@ -102,30 +102,40 @@ export function MovieSearch({ onSelectMovie }: MovieSearchProps) {
       />
 
       <div className={`MovieSearch__dropdown ${isDropdownOpen ? "is-open" : ""}`}>
-        {suggestions.map((movie, index) => (
-          <button
-            key={movie.movie_id}
-            type="button"
-            className={`MovieSearch__item ${index === highlightedIndex ? "is-active" : ""}`}
-            onMouseEnter={() => setHighlightedIndex(index)}
-            onMouseDown={(event) => {
-              event.preventDefault();
-              commitSelection(index);
-            }}
-          >
-            <span className="MovieSearch__itemTitle">
-              {splitByMatch(movie.title, queryText).map((part, partIndex) =>
-                part.isMatch ? (
-                  <mark key={partIndex} className="MovieSearch__mark">
-                    {part.text}
-                  </mark>
-                ) : (
-                  <span key={partIndex}>{part.text}</span>
-                )
-              )}
-            </span>
-          </button>
-        ))}
+        {suggestions.map((movie, index) => {
+          const releaseYear = movie.release_date
+              ? new Date(movie.release_date).getFullYear()
+              : null;
+
+          return (
+              <button
+                  key={movie.movie_id}
+                  type="button"
+                  className={`MovieSearch__item ${index === highlightedIndex ? "is-active" : ""}`}
+                  onMouseEnter={() => setHighlightedIndex(index)}
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    commitSelection(index);
+                  }}
+              >
+                <span className="MovieSearch__itemTitle">
+                  {splitByMatch(movie.title, queryText).map((part, partIndex) =>
+                      part.isMatch ? (
+                          <mark key={partIndex} className="MovieSearch__mark">
+                            {part.text}
+                          </mark>
+                      ) : (
+                          <span key={partIndex}>{part.text}</span>
+                      )
+                  )}
+
+                  {releaseYear && (
+                      <span className="MovieSearch__year"> ({releaseYear})</span>
+                  )}
+                </span>
+              </button>
+          );
+        })}
       </div>
     </div>
   );
